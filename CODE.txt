@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>UHG Hazard Map</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0;
+      display: flex;
+      justify-content: center;
+    }
+    .container { 
+      position: relative; 
+      display: inline-block; 
+    }
+    .hotspot {
+      position: absolute;
+      width: 60px; height: 20px;
+      background: transparent;
+      cursor: pointer;  
+    }
+    .popup {
+      position: absolute;
+      background: #fff;
+      border: 3px solid red;     /* Улаан хүрээ */
+      padding: 10px;
+      width: 1000px;       
+      box-shadow: 2px 2px 5px #aaa;
+      z-index: 10;
+      opacity: 0;                
+      pointer-events: none;      
+      transform: translateY(30px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .popup.show {
+      opacity: 1;
+      pointer-events: auto;      
+      transform: translateY(0); 
+    }
+    .popup h3 {
+      font-size: 20px;           
+      background: orange;        
+      padding: 5px;
+      margin: -10px -10px 10px -10px; 
+      color: #000;
+    }
+    .popup img { width: 100%; margin-top: 5px; }
+    .close {
+      color: black;
+      cursor: pointer;
+      float: right;
+      font-size: 48px;           
+      font-weight: bold;
+    }
+    .eng {
+      color: blue;
+      font-style: italic;
+      display: block;
+      margin-top: 8px;
+    }
+  </style>
+  <script>
+    function openPopup(id) {
+      document.getElementById(id).classList.add('show');
+    }
+    function closePopup(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <!-- Суурь зураг -->
+    <img src="PLAN.JPG" width="1000">
+
+    <!-- GT Hazard-8 -->
+    <div class="hotspot" style="left:306.9px; top:761.4px;" onclick="openPopup('haz8')"></div>
+    <div id="haz8" class="popup" style="left:0; top:20px;">
+      <span class="close" onclick="closePopup('haz8')">[x]</span>
+      <h3>GT Hazard-8</h3>
+      <p>
+        Стрип 119-130 уурхайн баруун өндөр хананы ирмэг дагуу 15-20м зайд, Барууннаран уурхайн нүүрс тээврийн засмал зам дээр 135м болон замын хөвөө дагуу 600м орчим үргэлжлэх цууралтууд үүссэн. 
+        Гадарга дээр хэд хэдэн цууралтууд байгаа ба мониторинг хийх зорилгоор экстенсометр байршуулан хэмжилтийг тогтмол хийж байна. 
+        Тухайн бүсэд ажиллахдаа батлагдсан эрсдэлийн үнэлгээний дагуу ажиллах.
+        <span class="eng">Strip#119-130 along the edge of the south-west highwall of the mine at a distance of 12-20m, coal transportation of the Baruunnaran mine 135m long cracks appeared on the paved road and 600m along the road edge. There are cracks on the surface, and we have installed a extensometer to monitor them and perform regular measurements. Work only in accordance with the approved risk assessment when operating in the area.</span>
+      </p>
+      <img src="hazard8.jpg" alt="Hazard-8 зураг">
+    </div>
+
+    <!-- GT Hazard-1A -->
+    <div class="hotspot" style="left:281.4px; top:653.6px;" onclick="openPopup('haz1a')"></div>
+    <div id="haz1a" class="popup" style="left:0; top:20px;">
+      <span class="close" onclick="closePopup('haz1a')">[x]</span>
+      <h3>GT Hazard-1A</h3>
+      <p>
+        GT Hazard-1A дээр үүссэн цууралт зүүн тийш тэлэн урд хэсгийн 3А нүүрсний давхраас дээр гулсалт явагдаж шинээр хэд хэдэн цууралтууд үүссэн. 
+        Гадарга дээр үүссэн цууралтад мониторинг хийх зорилгоор кракметр болон экстенсометрийн багажийг байршуулан хэмжилтийг тогтмол хийж байна. 
+        Тухайн хэсэгт ажиллах тохиолдолд геотехникийн инженерийн зөвлөмжийн дор эрсдлийн үнэлгээний дагуу ажиллана.
+        <span class="eng">The rupture GT Hazard-1A propagated eastward and series of new ruptures were formed by sliding above the coal seam in the front of the mine. For the purpose of monitoring the cracking crackmeter and extensometer instrument are placed and measurements are made regularly. In that section work according to risk assessment under the recommendation of a geotechnical engineer.</span>
+      </p>
+      <img src="hazard1a.jpg" alt="Hazard-1A зураг">
+    </div>
+
+    <!-- GT Hazard-1B -->
+    <div class="hotspot" style="left:335.28px; top:716.4px;" onclick="openPopup('haz1b')"></div>
+    <div id="haz1b" class="popup" style="left:0; top:20px;">
+      <span class="close" onclick="closePopup('haz1b')">[x]</span>
+      <h3>GT Hazard-1B</h3>
+      <p>
+        Уурхайн урд хэсгийн 0C нүүрсний давхраас дээр өмнө нь гулсалт явагдсан бүс. 2023.09.01-ны өдөр GT Hazard-1B аюултай бүсэд шинээр цууралт үүсч дахин гулсалт явагдсан. 
+        Гадарга дээр үүссэн цууралтын шилжилт хөдөлгөөн эрчим хурдацтай нэмэгдэж мониторингийн үр дүнгээр TARP-3 түвшин рүү шилжсэн. 
+        Тухайн аюултай бүсийн хүрээн дотор хүн болон техник нэвтрэхийг хориглосон ба геотехникийн инженер өдөр тутмын үзлэгийг хийж байна.
+        <span class="eng">A sliding hazard zone on the 0C coal seam at the southern part of the mine. GT Hazard-1B cracked on September 1, 2023, after a slope slip occurred. The intensity of crack migration on the surface increased rapidly and according to the monitoring, it moved to TARP level 3. Entry of people and equipment inside the danger zone is prohibited. Since foot inspection is not possible, the geotechnical engineer performs daily visual inspection.</span>
+      </p>
+      <img src="hazard1b.jpg" alt="Hazard-1B зураг">
+    </div>
+
+    <!-- GT Hazard-21 -->
+    <div class="hotspot" style="left:103.4px; top:545.8px;" onclick="openPopup('haz21')"></div>
+    <div id="haz21" class="popup" style="left:0; top:20px;">
+      <span class="close" onclick="closePopup('haz21')">[x]</span>
+      <h3>GT Hazard-21</h3>
+      <p>
+        1490-н түвшин, strip#136 баруун урд хэсэгт өгөршлийн бүсэд өгөршсөн материал доош нурж, дэд доголын хэмжээний нуралт үүссэн. 
+        Нуралт үүссэн дэд доголын өндөр 8м ба 12м урттай. Тухайн дэд доголын хажуугийн урссан материалыг өндөрийн зөрүү үүсэхээс өмнө ачилт хийх. 
+        Эрсдэл бүхий талбайн үзлэгийг "TARP"-ын дагуу тогтмол хийх.
+        <span class="eng">At level 1490m, strip#136, in the weathering zone, weathered material has collapsed and formed a sub-bench-sized failure. The collapsed sub-bench was 8m high and 12m long. The material flowing from the side of the sub-slope should be removed before a height difference occurs. Regular TARP monitoring and inspection are required, and JHA should be performed when working near a hazard area.</span>
+      </p>
+      <img src="hazard21.jpg" alt="Hazard-21 зураг">
+    </div>
+
+    <!-- GT Hazard-23 -->
+    <div class="hotspot" style="left:448.5px; top:479.6px;" onclick="openPopup('haz23')"></div>
+    <div id="haz23" class="popup" style="left:0; top:20px;">
+      <span class="close" onclick="closePopup('haz23')">[x]</span>
+      <h3>GT Hazard-23</h3>
+      <p>
+        1402-н түвшин, strip#133-114 25-ийн налуу замын доод хажуугийн хэврэг материал OCUU нүүрсний тааз дээр гулсаж нуралт үүссэн. 
+        Нуралтын өндөр 12м, 81м урт үргэлжилж, 1м орчим доош суулт үүссэн. Нуралтын материалаас 5м зайд хамгаалалтын хөмсөг байрлуулах шаардлагатай.
+        <span class="eng">At the 1402 level, strip #133-114, a slope failure occurred on the lower side of the 25-ramp due to sliding of loose material from the OCUU coal seam roof, resulting in a failure. The slope failure measured 12m in height, extended 81m in length, and experienced approximately 1m of subsidence. A 2m safety bund should be built 5m away from the failed material. Regular TARP monitoring and inspection are required, and JHA must be performed when working near the hazard area.</span>
+      </p>
+      <img src="hazard23.jpg" alt="Hazard-23 зураг">
+    </div>
+
+    <!-- GT Hazard-24 -->
+    <div class="hotspot" style="left:265.7px; top:520.9px;" onclick="openPopup('haz24')"></div>
+    <div id="haz24" class="popup" style="left:0; top:20px;">
+      <span class="close" onclick="closePopup('haz24')">[x]</span>
+      <h3>GT Hazard-24</h3>
+      <p>
+        1280-н түвшин, strip#128 хойд хэсэгт тээврийн замын хажуугийн нүүрэн талд цууралт үүсэж, 3А нүүрсний үелэл хоорондын материалд суулт явагдсан. 
+        Цууралт 40м урт үргэлжилж, 30 см орчим суулттай. Эрсдэл бүхий талбайн үзлэгийг "TARP"-ын дагуу тогтмол хийх.
+        <span class="eng">At the 1280 level, on the northern side of strip #128, a crack developed on the exposed face adjacent to the ramp, accompanied by sliding in the interburden material between the 3A coal seams. The bench measured 51m in height, the crack extended 40m in length, and subsided about 30cm. Regular TARP monitoring and inspection are required, and JHA should be performed when working near the hazard area.</span>
+      </p>
+      <img src="hazard24.jpg" alt="Hazard-24 зураг">
+    </div>
+
+    <!-- GT Hazard-27 -->
+    <div class="hotspot" style="left:171.4px; top:403.6px;" onclick="openPopup('haz26')"></div>
+    <div id="haz26" class="popup" style="left:0; top:20px;">
+      <span class="close" onclick="closePopup('haz26')">[x]</span>
+      <h3>GT Hazard-27</h3>
+      <p>
+        1466-н түвшин, strip#133-135, налуу замын ирмэг дагуу ойр хийгдсэн тэсэлгээний нөлөөгөөр хагарлын хавтгайд шинээр цууралт үүсэж, суулт явагдсан байна.
+        Цууралт үүссэн хананы өндөр 8-20 метр өндөртэй, цууралт нь 176 м урт үргэлжлэх ба 40 см суулт үүссэн. Эдгээр цууралтууд нь ирмэгээс хамгийн ихдээ 
+        9 метрийн зайд байрлаж байна.
+        Цууралтай хэсгийг дээрээс нь 1462м түвшин хүртэл буулгаж, эрсдэлтэй хэсгийг ачих. Ачилт хийхээс өмнө JHA хийж, аюулгүй ажиллах дарааллыг зөв тодорхойлох. 
+        Шинээр ирмэг дагуу хагарал, цууралт үүсэх, гулсалт нуралт ажиглагдах буюу тогтворгүй нөхцөл байдал үүсэх тохиолдолд геотехникийн инженерт яаралтай 
+        мэдэгдэж шалгуулах шаардлагатай. 
+        <span class="eng">At level 1466, due to nearby blasting, new cracks have formed along the fault plane near the edge of the haul road in strip #133–135, 
+        accompanied by sliding. The wall where the crack occurred measured between 8 and 20 meters in height, with the crack extending approximately 176 meters 
+        in length and accompanied by about 40 cm of sliding. These cracks are located at distances of up to 9 meters from the crest. 
+        The cracked section shall be trimmed down from the top to the 1462 m level, and the unstable material shall be removed. Prior to loading, conduct a JHA and 
+        clearly define the safe working procedure.
+        If any movement is observed or an unfamiliar crack and existing crack opening are observed along the edge, or landside, confirm that the 
+        geotechnical engineer has been informed</span>
+      </p>
+      <img src="hazard26.jpg" alt="Hazard-26 зураг">
+    </div>
+
+  </div>
+</body>
+</html>
